@@ -24,6 +24,87 @@ python -m notebook
 
 Open **TSP Stage 1 and Stage 2.ipynb** from the repository root and run the cells in order for the full screening and finalist comparison. **Notebook.ipynb** uses a Google Colab input path. Upload the CSV to Colab or set `dataset_path` to `cities 2.csv` when running from the repository root. Download the standalone HTML charts and open them in a browser for interactive viewing.
 
+## Generated tables
+
+The main benchmark and independent runs use different settings. The table groups below identify the experiment that produced each output. The [city coordinate table](cities%202.csv) is the shared input, with one row per city and columns for the city label and its X and Y coordinates.
+
+### Main benchmark CSV tables
+
+| Table name | CSV file | Description |
+| --- | --- | --- |
+| Shortest observed 50-city route | [best_route.csv](results/best_route.csv) | Ordered stops and coordinates for the shortest observed 50-city tour. |
+| Best 50-city route for each finalist | [final_best_routes.csv](results/final_best_routes.csv) | Ordered stops and coordinates for each finalist’s best observed 50-city tour. |
+| Finalist convergence checkpoints | [final_convergence.csv](results/final_convergence.csv) | Best tour length reached at each recorded evaluation checkpoint by run. |
+| Individual finalist trials | [final_runs.csv](results/final_runs.csv) | One held-out result per method, city count, and seed, with distance and elapsed seconds. |
+| Paired 50-city sign test | [final_sign_test.csv](results/final_sign_test.csv) | Paired 50-city wins, ties, median GA-minus-SA distance, and exact two-sided sign-test p-value. |
+| Finalist results by city count | [final_summary.csv](results/final_summary.csv) | Best and mean distance, sample standard deviation, and median runtime by method and city count. |
+| Pilot parameter sweep | [pilot.csv](results/pilot.csv) | Tuning trials by method, settings, size, and seed with distance and runtime. |
+
+### Hill climbing and local-search CSV tables
+
+| Table name | CSV file | Description |
+| --- | --- | --- |
+| Individual hill-climbing and comparison trials | [all_run_results.csv](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/hill_climb_results/all_run_results.csv) | Per-run quality, runtime, evaluations, seeds, and restart or perturbation counts by method and size. |
+| Selected local-search method’s best 50-city route | [best_50_city_route_selected_method.csv](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/hill_climb_results/best_50_city_route_selected_method.csv) | Ordered 50-city stops for the selected method’s best route. |
+| Best 50-city routes by comparison method | [best_50_city_routes_all_methods.csv](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/hill_climb_results/best_50_city_routes_all_methods.csv) | Ordered 50-city stops for each method’s best route. |
+| Local-search experiment summary | [method_summary.csv](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/hill_climb_results/method_summary.csv) | Aggregated route distances, runtime, evaluation counts, relative variation, and gap to the exact 10-city optimum. |
+| Paired Wilcoxon tests | [paired_wilcoxon_tests.csv](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/hill_climb_results/paired_wilcoxon_tests.csv) | Matched selected-method versus GA comparisons, with raw and Holm-adjusted p-values. |
+| Random-tour baseline | [random_tour_baseline.csv](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/hill_climb_results/random_tour_baseline.csv) | Random-tour baseline distances by size and seed. |
+
+### Simulated annealing CSV tables
+
+| Table name | CSV file | Description |
+| --- | --- | --- |
+| Best 10-city annealing route | [best_10_city_route.csv](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/simulated_annealing_results/best_10_city_route.csv) | Ordered stops and coordinates for the best saved 10-city annealing tour. |
+| Best 20-city annealing route | [best_20_city_route.csv](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/simulated_annealing_results/best_20_city_route.csv) | Ordered stops and coordinates for the best saved 20-city annealing tour. |
+| Best 30-city annealing route | [best_30_city_route.csv](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/simulated_annealing_results/best_30_city_route.csv) | Ordered stops and coordinates for the best saved 30-city annealing tour. |
+| Best 40-city annealing route | [best_40_city_route.csv](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/simulated_annealing_results/best_40_city_route.csv) | Ordered stops and coordinates for the best saved 40-city annealing tour. |
+| Best 50-city annealing route | [best_50_city_route.csv](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/simulated_annealing_results/best_50_city_route.csv) | Ordered stops and coordinates for the best saved 50-city annealing tour. |
+| Annealing convergence summary | [convergence_summary.csv](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/simulated_annealing_results/convergence_summary.csv) | Mean best-so-far distance and standard deviation by size and evaluation checkpoint. |
+| Annealing experiment configuration | [experiment_manifest.csv](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/simulated_annealing_results/experiment_manifest.csv) | Input, sizes, seeds, run counts, proposal budget, and cooling settings. |
+| Annealing random-tour reference | [random_tour_reference.csv](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/simulated_annealing_results/random_tour_reference.csv) | Reference tour distances indexed by size, run, seed, and method. |
+| Individual annealing trials | [simulated_annealing_run_results.csv](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/simulated_annealing_results/simulated_annealing_run_results.csv) | Per-run best and final distances, runtime, evaluations, temperature, and accepted-move counts. |
+| Annealing results by city count | [simulated_annealing_summary.csv](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/simulated_annealing_results/simulated_annealing_summary.csv) | Aggregates route quality, variability, runtime, evaluations, and acceptance by size. |
+
+### Genetic algorithm and 2-opt CSV tables
+
+| Table name | CSV file | Description |
+| --- | --- | --- |
+| GA and 2-opt best routes | [best_routes.csv](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/stage2_results/best_routes.csv) | Ordered best-route city lists by instance size and algorithm. |
+| GA and 2-opt convergence checkpoints | [convergence.csv](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/stage2_results/convergence.csv) | Best-so-far lengths by size, algorithm, seed, and evaluation count. |
+| Individual GA and 2-opt trials | [runs.csv](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/stage2_results/runs.csv) | Individual results with matched seeds, distance, runtime, and evaluation counts. |
+| GA and 2-opt results by city count | [summary.csv](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/stage2_results/summary.csv) | Run counts and quality and runtime statistics by size and algorithm. |
+
+### Notebook tables
+
+[TSP Stage 1 and Stage 2.ipynb](TSP%20Stage%201%20and%20Stage%202.ipynb) writes its CSVs to `TSP notebook results/` when run. It generates the Stage 1 tables below and uses the same filenames and schemas as the main benchmark for its six pilot and finalist CSVs. Those files are `pilot.csv`, `final_summary.csv`, `final_runs.csv`, `final_convergence.csv`, `final_best_routes.csv`, and `final_sign_test.csv`.
+
+| Table name | Where it appears | Description |
+| --- | --- | --- |
+| Stage 1 screening summary | `stage1_summary.csv` and the Stage 1 notebook output | Best and mean distance, sample standard deviation, and median runtime in milliseconds for each of the three 50-city screening methods. |
+| Stage 1 screening trials | `stage1_runs.csv` | Method, seed, tour length, and runtime in seconds for each 50-city screening run. |
+| Stage 1 best routes | `stage1_best_routes.csv` | Best tour for each Stage 1 method, with the seed, distance, stop order, city label, and coordinates. |
+| Stage 2 finalist summary | Stage 2 notebook output and inal_summary.csv | Shows best and mean tour length, sample standard deviation, and median runtime for each finalist and city count. |
+| City coordinate preview | [Notebook.ipynb](Notebook.ipynb), dataset setup | Displays the first five city labels and their X and Y coordinates. |
+| SA and GA descriptive statistics | [Notebook.ipynb](Notebook.ipynb), experimental results | Shows the count, mean, standard deviation, quartiles, minimum, and maximum for the seed, route distance, and runtime columns in the notebook’s 15-run comparison. |
+
+### Report tables
+
+| Report | Table name | Description |
+| --- | --- | --- |
+| [Final technical report, p. 4](AISO%20TECHNICAL%20DOCUMENT%20FINAL.pdf#page=4) | Table 1. Stage 1 screening at 50 cities, 30 runs per method | Compares hill climbing, simulated annealing, and tabu search before selecting the Stage 1 finalist. |
+| [Final technical report, p. 5](AISO%20TECHNICAL%20DOCUMENT%20FINAL.pdf#page=5) | Table 2. Final route lengths and median runtime over 30 runs | Compares route quality, variability, and median runtime for SA and GA at each size. |
+| [Final technical report, p. 9](AISO%20TECHNICAL%20DOCUMENT%20FINAL.pdf#page=9) | Table 3. Median best-so-far tour length at common evaluation checkpoints | Compares the finalists’ search progress at shared evaluation counts. |
+| [Combined reference report, p. 5](AISO%20Technical%20Reports%20-%20Combined%28for%20reference%29.pdf#page=5) | Table 1. Stage 1 screening at 50 cities, 30 runs per method | Summarizes the 50-city screening results for the three single-solution methods. |
+| [Combined reference report, p. 7](AISO%20Technical%20Reports%20-%20Combined%28for%20reference%29.pdf#page=7) | Table 2. Parameter settings compared before the final trials | Lists the pilot settings considered before the held-out trials. |
+| [Combined reference report, p. 8](AISO%20Technical%20Reports%20-%20Combined%28for%20reference%29.pdf#page=8) | Table 3. Final lengths in coordinate units, 30 runs per method and size | Reports the final SA and GA route lengths and variability for each city count. |
+| [Combined reference report, p. 9](AISO%20Technical%20Reports%20-%20Combined%28for%20reference%29.pdf#page=9) | Table 4. Median best-so-far length at three evaluation checkpoints | Compares SA and GA at 1,000, 3,000, and 6,000 evaluations. |
+| [Combined reference report, p. 10](AISO%20Technical%20Reports%20-%20Combined%28for%20reference%29.pdf#page=10) | Table 5. Median search time and within-size runtime ratio | Shows typical runtime and the relative timing of the two finalists at each size. |
+| [TSP evaluation report, p. 3](TSP%20evaluation%20report.pdf#page=3) | Route quality and robustness | Lists best and mean distance, standard deviation, and runtime by size for both finalists. |
+| [TSP evaluation report, p. 4](TSP%20evaluation%20report.pdf#page=4) | Convergence by search effort | Lists median best-so-far distances at 1,000, 3,000, and 6,000 evaluations. |
+| [Independent Stage Two report](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/stage2_results/report.md#table-1-summary-of-repeated-run-outcomes) | Table 1. Summary of repeated-run outcomes | Reports best and mean distances, standard deviation, and mean runtime for GA and 2-opt. The PDF labels it “Summary outcomes across independent runs.” |
+| [Independent Stage Two report](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/stage2_results/report.md#table-2-matched-seed-sign-tests) | Table 2. Matched-seed sign tests | Counts wins and ties by size and gives two-sided p-values for the GA and 2-opt comparison. The PDF calls these “Matched-seed exact sign tests.” |
+
 ## File inventory
 
 Each file below links to its contents. The archived independent runs use their own configurations. Use their reports and manifests when interpreting those results.
