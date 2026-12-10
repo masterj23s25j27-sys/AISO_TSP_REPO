@@ -105,6 +105,14 @@ The main benchmark and independent runs use different settings. The table groups
 | [Independent Stage Two report](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/stage2_results/report.md#table-1-summary-of-repeated-run-outcomes) | Table 1. Summary of repeated-run outcomes | Reports best and mean distances, standard deviation, and mean runtime for GA and 2-opt. The PDF labels it “Summary outcomes across independent runs.” |
 | [Independent Stage Two report](OTHER%20VISUALS%20OF%20INDEPENDENT%20RUN/stage2_results/report.md#table-2-matched-seed-sign-tests) | Table 2. Matched-seed sign tests | Counts wins and ties by size and gives two-sided p-values for the GA and 2-opt comparison. The PDF calls these “Matched-seed exact sign tests.” |
 
+## Related repositories
+
+Use this section to link to similar TSP or optimization work hosted in another repository. For each project, include its name, repository URL, and a short note about the algorithms, dataset, or results that make it relevant.
+
+<!-- Copy this line for each related project.
+- [Repository name](https://github.com/OWNER/REPOSITORY) – Briefly describe the work and how it relates to this project.
+-->
+
 ## File inventory
 
 Each file below links to its contents. The archived independent runs use their own configurations. Use their reports and manifests when interpreting those results.
