@@ -2,9 +2,9 @@
 
 This project finds short closed tours through a supplied set of 50 cities. It screens **random-restart hill climbing, simulated annealing (SA), and sampled tabu search**, then benchmarks the selected method, **SA**, against a **genetic algorithm (GA)**. The main 50-city benchmark produced a shortest observed tour of **567.769996 coordinate units**, found by SA at seed **1016**.
 
-## Technical report and project materials
+## Final technical draft and project materials
 
-The current 14-page technical report covers the problem formulation, parameter selection, Stage 1 screening, Stage 2 results, convergence, limitations, and references. The first notebook shows the screening and full benchmark. The second notebook contains a separate 15-seed SA-versus-GA experiment on the full dataset. [Current technical report](AISO_TECHNICAL_REPORT_FINAL_DRAFT%28TSP%29.pdf) · [First notebook](TSP%20Stage%201%20and%20Stage%202.ipynb) · [Second notebook](Notebook.ipynb)
+The 14-page final technical draft covers the problem formulation, parameter selection, Stage 1 screening, Stage 2 results, convergence, limitations, and references. The first notebook shows the screening and full benchmark. The second notebook contains a separate 15-seed SA-versus-GA experiment on the full dataset. [Final technical draft](AISO_TECHNICAL_REPORT_FINAL_DRAFT%28TSP%29.pdf) · [First notebook](TSP%20Stage%201%20and%20Stage%202.ipynb) · [Second notebook](Notebook.ipynb)
 
 ## Folder structure
 
@@ -166,7 +166,7 @@ The main benchmark and independent runs use different settings. The table groups
 
 | Report | Table name | Description |
 | --- | --- | --- |
-| [Current technical report](AISO_TECHNICAL_REPORT_FINAL_DRAFT%28TSP%29.pdf) | Tables 1–3. Stage 1 screening, final outcomes, and convergence checkpoints | Shows the three-way screening, SA versus GA route quality and timing, and best-so-far distances at common evaluation counts. |
+| [Final technical draft](AISO_TECHNICAL_REPORT_FINAL_DRAFT%28TSP%29.pdf) | Tables 1–3. Stage 1 screening, final outcomes, and convergence checkpoints | Shows the three-way screening, SA versus GA route quality and timing, and best-so-far distances at common evaluation counts. |
 | [Final technical report, p. 4](AISO%20TECHNICAL%20DOCUMENT%20FINAL.pdf#page=4) | Table 1. Stage 1 screening at 50 cities, 30 runs per method | Compares hill climbing, simulated annealing, and tabu search before selecting the Stage 1 finalist. |
 | [Final technical report, p. 5](AISO%20TECHNICAL%20DOCUMENT%20FINAL.pdf#page=5) | Table 2. Final route lengths and median runtime over 30 runs | Compares route quality, variability, and median runtime for SA and GA at each size. |
 | [Final technical report, p. 9](AISO%20TECHNICAL%20DOCUMENT%20FINAL.pdf#page=9) | Table 3. Median best-so-far tour length at common evaluation checkpoints | Compares the finalists’ search progress at shared evaluation counts. |
@@ -196,7 +196,7 @@ Each file below links to its contents. The archived independent runs use their o
 
 | File | Contents |
 | --- | --- |
-| [AISO_TECHNICAL_REPORT_FINAL_DRAFT(TSP).pdf](AISO_TECHNICAL_REPORT_FINAL_DRAFT%28TSP%29.pdf) | Current technical report with the problem formulation, methods, tuning, screening, finalist results, convergence, and limitations. |
+| [AISO_TECHNICAL_REPORT_FINAL_DRAFT(TSP).pdf](AISO_TECHNICAL_REPORT_FINAL_DRAFT%28TSP%29.pdf) | Final technical draft with the problem formulation, methods, tuning, screening, finalist results, convergence, and limitations. |
 | [AISO TECHNICAL DOCUMENT FINAL.pdf](AISO%20TECHNICAL%20DOCUMENT%20FINAL.pdf) | Final technical write-up of the screening, benchmark protocol, results, and interpretation. |
 | [AISO Technical Reports - Combined(for reference).pdf](AISO%20Technical%20Reports%20-%20Combined%28for%20reference%29.pdf) | Combined portfolio reference report on the search and evolutionary algorithm evaluation. |
 | [cities 2.csv](cities%202.csv) | Input data for 50 cities. The City, X, and Y columns give the label and planar coordinates. Row order defines the nested test instances. |
