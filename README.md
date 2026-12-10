@@ -1,8 +1,82 @@
 # AISO Travelling Salesperson Problem
 
-This project compares metaheuristics for finding short closed tours through a supplied set of 50 cities. Each tour visits every selected city once and returns to its start. Distance is the sum of Euclidean edge lengths, in the units of the dataset coordinates.
+This project finds short closed tours through a supplied set of 50 cities. It screens **random-restart hill climbing, simulated annealing (SA), and sampled tabu search**, then benchmarks the selected method, **SA**, against a **genetic algorithm (GA)**. The main 50-city benchmark produced a shortest observed tour of **567.769996 coordinate units**, found by SA at seed **1016**.
 
-The assessment first screens random-restart hill climbing, simulated annealing (SA), and sampled tabu search. It then compares the selected method, SA, with a genetic algorithm (GA) on nested sets of 10, 20, 30, 40, and 50 cities. The standalone benchmark runs 30 matched trials per method and size with a budget of 6,000 scored tours per trial. Its saved results show that SA won 28 of 30 matched 50-city trials and found the shortest observed 50-city tour, 567.769996 units at seed 1016. Both methods reached the exact optimum in all 30 trials on the 10-city instance.
+## Technical report and project materials
+
+The current 14-page technical report covers the problem formulation, parameter selection, Stage 1 screening, Stage 2 results, convergence, limitations, and references. The first notebook shows the screening and full benchmark. The second notebook contains a separate 15-seed SA-versus-GA experiment on the full dataset. [Current technical report](AISO_TECHNICAL_REPORT_FINAL_DRAFT%28TSP%29.pdf) · [First notebook](TSP%20Stage%201%20and%20Stage%202.ipynb) · [Second notebook](Notebook.ipynb)
+
+## Folder structure
+
+```text
+.
+├── AISO_TECHNICAL_REPORT_FINAL_DRAFT(TSP).pdf
+├── AISO TECHNICAL DOCUMENT FINAL.pdf
+├── AISO Technical Reports - Combined(for reference).pdf
+├── TSP evaluation report.pdf
+├── cities 2.csv
+├── TSP Stage 1 and Stage 2.ipynb
+├── Notebook.ipynb
+├── tsp.py
+├── README.md
+├── results/
+└── OTHER VISUALS OF INDEPENDENT RUN/
+    ├── hill_climb_results/
+    ├── simulated_annealing_results/
+    ├── stage2_results/
+    ├── tabu_visuals/
+    └── independent-run comparison figures
+```
+
+## Route representation and scoring
+
+A candidate is an ordered list of city indices with every city present exactly once. The objective sums the Euclidean distance between consecutive cities and adds the edge from the final city back to the first. An exported route can repeat the first city at the end to make this closing leg explicit. The symmetric distance matrix lets the solvers reuse pairwise distances. As the benchmark grows from 10 to 50 cities, each instance uses the first N rows of the same CSV.
+
+## Algorithms and operators
+
+| Method | Implementation and purpose |
+| --- | --- |
+| Random-restart hill climbing | The main Stage 1 implementation proposes random segment reversals and accepts improvements. It restarts after a tuned number of evaluations without improvement. The independent hill-climbing work also investigates 2-opt variants, including steepest descent and random restarts. |
+| Simulated annealing | Starts with a random tour and proposes segment reversals. It accepts non-increasing tour cost and can accept an increase of Δ with probability `exp(-Δ/T)`. The temperature T decreases geometrically between scales based on the mean intercity distance. The solver keeps the best tour found separately from its current tour. |
+| Sampled tabu search | Samples neighboring reversals and uses short-term memory to discourage recent moves. The aspiration rule permits a tabu move if it improves the best tour. The independent tabu experiment also tests how tabu tenure affects outcomes and compares against nearest neighbor. |
+| Genetic algorithm | The main finalist keeps a population of valid tours. It selects parents in tournaments of three, builds a child with ordered crossover, and applies inversion mutation at the tuned probability. A child replaces the current worst member when it has a shorter tour. The independent notebooks also test other population and mutation settings. |
+| Nearest neighbor and random tours | Nearest neighbor builds a tour by choosing the closest unvisited city and serves as a baseline or starting route in independent experiments. Random tours provide a reference for how much the search improves on unoptimized routes. |
+| Independent random-restart 2-opt | The independent GA study compares its evolutionary solver with a nearest-neighbor start followed by first-improvement 2-opt and random restarts. In a symmetric TSP, the reversal cost can be computed from the affected boundary edges. |
+| Exact subset dynamic programming | The main benchmark uses a Held–Karp-style calculation to verify the optimum of **290.306774** on the 10-city instance. This is the exact reference for checking the heuristics. |
+
+## Parameter selection and evaluation
+
+The main assessment tunes on the 30- and 50-city instances with pilot seeds 100–105. It ranks parameter settings using normalized mean route lengths, then evaluates the selected settings on held-out seeds 1000–1029. Each main run has a budget of 6,000 scored tours, including initialization. The finalist benchmark uses matching seeds, records runtime separately, and tracks the best tour across common evaluation checkpoints.
+
+| Method | Pilot parameters | Selected values |
+| --- | --- | --- |
+| Hill climbing | Restart patience of 100, 250, or 600 | 600 |
+| SA | Start scale 0.10, 0.30, or 0.70 and end scale 0.002, 0.010, or 0.030 | 0.30 start and 0.002 end |
+| Sampled tabu | Sample size 10, 25, or 40 and tenure 3, 7, or 15 | Sample size 40 and tenure 3 |
+| GA | Population size 20, 40, or 80 and inversion probability 0.20, 0.50, or 0.80 | Population 20 and inversion probability 0.80 |
+
+## Why simulated annealing was selected
+
+The aim was to reduce route length within the available search budget. SA can occasionally take a longer route to continue searching beyond a local optimum. Cooling makes these moves less likely later in the run. Tracking the incumbent separately ensures the final result is the shortest tour encountered. Hill climbing uses restarts to leave stalled searches, and tabu search uses memory and aspiration to explore alternatives. The Stage 1 results determined which method advanced.
+
+| Stage 1 method, 50 cities | Best distance | Mean distance | Sample SD | Median runtime |
+| --- | ---: | ---: | ---: | ---: |
+| SA | **567.770** | **600.939** | **16.234** | 39.4 ms |
+| Random-restart hill climbing | 576.077 | 617.074 | 22.338 | 38.1 ms |
+| Sampled tabu search | 625.048 | 660.297 | 21.076 | **30.1 ms** |
+
+SA had the best observed result, the lowest mean, and the lowest standard deviation. It produced shorter routes in 18 of 30 matched comparisons with hill climbing and 30 of 30 with sampled tabu search. Mean distance was approximately 2.6% lower than hill climbing and 9.0% lower than sampled tabu. The timing in the table comes from the first notebook's screening output.
+
+The main Stage 2 comparison supports the choice. At 50 cities, SA averaged **600.939** versus **652.050** for GA and won **28 of 30** matched trials with zero ties. The exact two-sided sign-test p-value was approximately **8.68 × 10⁻⁷**. Both algorithms reached the exact 10-city optimum in all 30 trials. The archived independent experiments use other protocols, including a GA versus 2-opt run with 4,000 evaluations. [Finalist summary](results/final_summary.csv) · [Matched sign test](results/final_sign_test.csv) · [Shortest saved tour](results/best_route.csv)
+
+The test sizes are nested prefixes of one dataset. The 50-city record is the shortest tour observed under these settings. Euclidean distance omits road-network constraints, and timings depend on implementation, hardware, and whether distances are scored in full or updated from edge changes. The experiment measures performance under the tested configurations and does not isolate which individual operator caused the differences.
+
+## Method references
+
+- Kirkpatrick, Gelatt, and Vecchi (1983), *Optimization by Simulated Annealing*. [Science](https://doi.org/10.1126/science.220.4598.671)
+- Černý (1985), *Thermodynamical Approach to the Traveling Salesman Problem*. [Journal of Optimization Theory and Applications](https://doi.org/10.1007/BF00940812)
+- Glover (1989), *Tabu Search—Part I*. [ORSA Journal on Computing](https://doi.org/10.1287/ijoc.1.3.190)
+- Larrañaga et al. (1999), *Genetic Algorithms for the Travelling Salesman Problem: A Review of Representations and Operators*. [Artificial Intelligence Review](https://doi.org/10.1023/A:1006529012972)
 
 ## Run the benchmark
 
@@ -92,6 +166,7 @@ The main benchmark and independent runs use different settings. The table groups
 
 | Report | Table name | Description |
 | --- | --- | --- |
+| [Current technical report](AISO_TECHNICAL_REPORT_FINAL_DRAFT%28TSP%29.pdf) | Tables 1–3. Stage 1 screening, final outcomes, and convergence checkpoints | Shows the three-way screening, SA versus GA route quality and timing, and best-so-far distances at common evaluation counts. |
 | [Final technical report, p. 4](AISO%20TECHNICAL%20DOCUMENT%20FINAL.pdf#page=4) | Table 1. Stage 1 screening at 50 cities, 30 runs per method | Compares hill climbing, simulated annealing, and tabu search before selecting the Stage 1 finalist. |
 | [Final technical report, p. 5](AISO%20TECHNICAL%20DOCUMENT%20FINAL.pdf#page=5) | Table 2. Final route lengths and median runtime over 30 runs | Compares route quality, variability, and median runtime for SA and GA at each size. |
 | [Final technical report, p. 9](AISO%20TECHNICAL%20DOCUMENT%20FINAL.pdf#page=9) | Table 3. Median best-so-far tour length at common evaluation checkpoints | Compares the finalists’ search progress at shared evaluation counts. |
@@ -121,6 +196,7 @@ Each file below links to its contents. The archived independent runs use their o
 
 | File | Contents |
 | --- | --- |
+| [AISO_TECHNICAL_REPORT_FINAL_DRAFT(TSP).pdf](AISO_TECHNICAL_REPORT_FINAL_DRAFT%28TSP%29.pdf) | Current technical report with the problem formulation, methods, tuning, screening, finalist results, convergence, and limitations. |
 | [AISO TECHNICAL DOCUMENT FINAL.pdf](AISO%20TECHNICAL%20DOCUMENT%20FINAL.pdf) | Final technical write-up of the screening, benchmark protocol, results, and interpretation. |
 | [AISO Technical Reports - Combined(for reference).pdf](AISO%20Technical%20Reports%20-%20Combined%28for%20reference%29.pdf) | Combined portfolio reference report on the search and evolutionary algorithm evaluation. |
 | [cities 2.csv](cities%202.csv) | Input data for 50 cities. The City, X, and Y columns give the label and planar coordinates. Row order defines the nested test instances. |
