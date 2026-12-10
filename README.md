@@ -71,6 +71,8 @@ The main Stage 2 comparison supports the choice. At 50 cities, SA averaged **600
 
 The test sizes are nested prefixes of one dataset. The 50-city record is the shortest tour observed under these settings. Euclidean distance omits road-network constraints, and timings depend on implementation, hardware, and whether distances are scored in full or updated from edge changes. The experiment measures performance under the tested configurations and does not isolate which individual operator caused the differences.
 
+[Reference files by algorithm](Reference%20Files/README.md)
+
 ## Method references
 
 - Kirkpatrick, Gelatt, and Vecchi (1983), *Optimization by Simulated Annealing*. [Science](https://doi.org/10.1126/science.220.4598.671)
