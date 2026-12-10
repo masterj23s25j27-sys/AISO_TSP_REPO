@@ -1,0 +1,2 @@
+data_file,city_count,sizes,runs_per_size,seed_range,proposal_budget,initial_acceptance_target,final_temperature_ratio,quick_run,algorithm
+cities 2.csv,50,"10,20,30,40,50",30,202600-202629,75000,0.8,0.001,False,SA with 2-opt and geometric cooling

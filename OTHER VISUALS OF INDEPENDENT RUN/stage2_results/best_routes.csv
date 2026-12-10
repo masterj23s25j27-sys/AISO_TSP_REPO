@@ -1,0 +1,311 @@
+size,algorithm,position,city
+10,Genetic Algorithm,1,City_1
+10,Genetic Algorithm,2,City_6
+10,Genetic Algorithm,3,City_4
+10,Genetic Algorithm,4,City_9
+10,Genetic Algorithm,5,City_3
+10,Genetic Algorithm,6,City_8
+10,Genetic Algorithm,7,City_10
+10,Genetic Algorithm,8,City_7
+10,Genetic Algorithm,9,City_2
+10,Genetic Algorithm,10,City_5
+10,Genetic Algorithm,11,City_1
+10,2-opt Local Search,1,City_1
+10,2-opt Local Search,2,City_6
+10,2-opt Local Search,3,City_4
+10,2-opt Local Search,4,City_9
+10,2-opt Local Search,5,City_3
+10,2-opt Local Search,6,City_8
+10,2-opt Local Search,7,City_10
+10,2-opt Local Search,8,City_7
+10,2-opt Local Search,9,City_2
+10,2-opt Local Search,10,City_5
+10,2-opt Local Search,11,City_1
+20,Genetic Algorithm,1,City_1
+20,Genetic Algorithm,2,City_17
+20,Genetic Algorithm,3,City_6
+20,Genetic Algorithm,4,City_4
+20,Genetic Algorithm,5,City_14
+20,Genetic Algorithm,6,City_9
+20,Genetic Algorithm,7,City_12
+20,Genetic Algorithm,8,City_8
+20,Genetic Algorithm,9,City_3
+20,Genetic Algorithm,10,City_19
+20,Genetic Algorithm,11,City_10
+20,Genetic Algorithm,12,City_16
+20,Genetic Algorithm,13,City_11
+20,Genetic Algorithm,14,City_15
+20,Genetic Algorithm,15,City_7
+20,Genetic Algorithm,16,City_20
+20,Genetic Algorithm,17,City_2
+20,Genetic Algorithm,18,City_18
+20,Genetic Algorithm,19,City_5
+20,Genetic Algorithm,20,City_13
+20,Genetic Algorithm,21,City_1
+20,2-opt Local Search,1,City_1
+20,2-opt Local Search,2,City_17
+20,2-opt Local Search,3,City_6
+20,2-opt Local Search,4,City_4
+20,2-opt Local Search,5,City_14
+20,2-opt Local Search,6,City_9
+20,2-opt Local Search,7,City_12
+20,2-opt Local Search,8,City_8
+20,2-opt Local Search,9,City_3
+20,2-opt Local Search,10,City_19
+20,2-opt Local Search,11,City_10
+20,2-opt Local Search,12,City_16
+20,2-opt Local Search,13,City_11
+20,2-opt Local Search,14,City_15
+20,2-opt Local Search,15,City_7
+20,2-opt Local Search,16,City_20
+20,2-opt Local Search,17,City_2
+20,2-opt Local Search,18,City_18
+20,2-opt Local Search,19,City_5
+20,2-opt Local Search,20,City_13
+20,2-opt Local Search,21,City_1
+30,2-opt Local Search,1,City_1
+30,2-opt Local Search,2,City_13
+30,2-opt Local Search,3,City_5
+30,2-opt Local Search,4,City_28
+30,2-opt Local Search,5,City_27
+30,2-opt Local Search,6,City_18
+30,2-opt Local Search,7,City_26
+30,2-opt Local Search,8,City_2
+30,2-opt Local Search,9,City_20
+30,2-opt Local Search,10,City_7
+30,2-opt Local Search,11,City_15
+30,2-opt Local Search,12,City_11
+30,2-opt Local Search,13,City_16
+30,2-opt Local Search,14,City_25
+30,2-opt Local Search,15,City_10
+30,2-opt Local Search,16,City_12
+30,2-opt Local Search,17,City_19
+30,2-opt Local Search,18,City_8
+30,2-opt Local Search,19,City_3
+30,2-opt Local Search,20,City_29
+30,2-opt Local Search,21,City_30
+30,2-opt Local Search,22,City_21
+30,2-opt Local Search,23,City_14
+30,2-opt Local Search,24,City_9
+30,2-opt Local Search,25,City_24
+30,2-opt Local Search,26,City_23
+30,2-opt Local Search,27,City_4
+30,2-opt Local Search,28,City_22
+30,2-opt Local Search,29,City_6
+30,2-opt Local Search,30,City_17
+30,2-opt Local Search,31,City_1
+30,Genetic Algorithm,1,City_1
+30,Genetic Algorithm,2,City_13
+30,Genetic Algorithm,3,City_5
+30,Genetic Algorithm,4,City_28
+30,Genetic Algorithm,5,City_27
+30,Genetic Algorithm,6,City_18
+30,Genetic Algorithm,7,City_26
+30,Genetic Algorithm,8,City_2
+30,Genetic Algorithm,9,City_20
+30,Genetic Algorithm,10,City_7
+30,Genetic Algorithm,11,City_16
+30,Genetic Algorithm,12,City_25
+30,Genetic Algorithm,13,City_11
+30,Genetic Algorithm,14,City_15
+30,Genetic Algorithm,15,City_19
+30,Genetic Algorithm,16,City_8
+30,Genetic Algorithm,17,City_3
+30,Genetic Algorithm,18,City_29
+30,Genetic Algorithm,19,City_30
+30,Genetic Algorithm,20,City_21
+30,Genetic Algorithm,21,City_14
+30,Genetic Algorithm,22,City_12
+30,Genetic Algorithm,23,City_10
+30,Genetic Algorithm,24,City_24
+30,Genetic Algorithm,25,City_9
+30,Genetic Algorithm,26,City_23
+30,Genetic Algorithm,27,City_4
+30,Genetic Algorithm,28,City_22
+30,Genetic Algorithm,29,City_6
+30,Genetic Algorithm,30,City_17
+30,Genetic Algorithm,31,City_1
+40,2-opt Local Search,1,City_1
+40,2-opt Local Search,2,City_28
+40,2-opt Local Search,3,City_13
+40,2-opt Local Search,4,City_5
+40,2-opt Local Search,5,City_38
+40,2-opt Local Search,6,City_27
+40,2-opt Local Search,7,City_18
+40,2-opt Local Search,8,City_26
+40,2-opt Local Search,9,City_2
+40,2-opt Local Search,10,City_20
+40,2-opt Local Search,11,City_32
+40,2-opt Local Search,12,City_7
+40,2-opt Local Search,13,City_36
+40,2-opt Local Search,14,City_39
+40,2-opt Local Search,15,City_15
+40,2-opt Local Search,16,City_11
+40,2-opt Local Search,17,City_16
+40,2-opt Local Search,18,City_25
+40,2-opt Local Search,19,City_10
+40,2-opt Local Search,20,City_31
+40,2-opt Local Search,21,City_40
+40,2-opt Local Search,22,City_19
+40,2-opt Local Search,23,City_8
+40,2-opt Local Search,24,City_3
+40,2-opt Local Search,25,City_29
+40,2-opt Local Search,26,City_30
+40,2-opt Local Search,27,City_21
+40,2-opt Local Search,28,City_14
+40,2-opt Local Search,29,City_12
+40,2-opt Local Search,30,City_24
+40,2-opt Local Search,31,City_9
+40,2-opt Local Search,32,City_33
+40,2-opt Local Search,33,City_23
+40,2-opt Local Search,34,City_34
+40,2-opt Local Search,35,City_37
+40,2-opt Local Search,36,City_4
+40,2-opt Local Search,37,City_22
+40,2-opt Local Search,38,City_6
+40,2-opt Local Search,39,City_17
+40,2-opt Local Search,40,City_35
+40,2-opt Local Search,41,City_1
+40,Genetic Algorithm,1,City_1
+40,Genetic Algorithm,2,City_35
+40,Genetic Algorithm,3,City_17
+40,Genetic Algorithm,4,City_6
+40,Genetic Algorithm,5,City_22
+40,Genetic Algorithm,6,City_4
+40,Genetic Algorithm,7,City_37
+40,Genetic Algorithm,8,City_34
+40,Genetic Algorithm,9,City_23
+40,Genetic Algorithm,10,City_9
+40,Genetic Algorithm,11,City_24
+40,Genetic Algorithm,12,City_10
+40,Genetic Algorithm,13,City_31
+40,Genetic Algorithm,14,City_12
+40,Genetic Algorithm,15,City_33
+40,Genetic Algorithm,16,City_14
+40,Genetic Algorithm,17,City_21
+40,Genetic Algorithm,18,City_30
+40,Genetic Algorithm,19,City_29
+40,Genetic Algorithm,20,City_3
+40,Genetic Algorithm,21,City_8
+40,Genetic Algorithm,22,City_19
+40,Genetic Algorithm,23,City_40
+40,Genetic Algorithm,24,City_15
+40,Genetic Algorithm,25,City_25
+40,Genetic Algorithm,26,City_16
+40,Genetic Algorithm,27,City_11
+40,Genetic Algorithm,28,City_39
+40,Genetic Algorithm,29,City_36
+40,Genetic Algorithm,30,City_7
+40,Genetic Algorithm,31,City_32
+40,Genetic Algorithm,32,City_20
+40,Genetic Algorithm,33,City_2
+40,Genetic Algorithm,34,City_13
+40,Genetic Algorithm,35,City_5
+40,Genetic Algorithm,36,City_38
+40,Genetic Algorithm,37,City_26
+40,Genetic Algorithm,38,City_18
+40,Genetic Algorithm,39,City_27
+40,Genetic Algorithm,40,City_28
+40,Genetic Algorithm,41,City_1
+50,2-opt Local Search,1,City_1
+50,2-opt Local Search,2,City_28
+50,2-opt Local Search,3,City_27
+50,2-opt Local Search,4,City_18
+50,2-opt Local Search,5,City_26
+50,2-opt Local Search,6,City_41
+50,2-opt Local Search,7,City_45
+50,2-opt Local Search,8,City_32
+50,2-opt Local Search,9,City_7
+50,2-opt Local Search,10,City_36
+50,2-opt Local Search,11,City_39
+50,2-opt Local Search,12,City_15
+50,2-opt Local Search,13,City_11
+50,2-opt Local Search,14,City_16
+50,2-opt Local Search,15,City_25
+50,2-opt Local Search,16,City_40
+50,2-opt Local Search,17,City_42
+50,2-opt Local Search,18,City_19
+50,2-opt Local Search,19,City_8
+50,2-opt Local Search,20,City_3
+50,2-opt Local Search,21,City_50
+50,2-opt Local Search,22,City_29
+50,2-opt Local Search,23,City_30
+50,2-opt Local Search,24,City_21
+50,2-opt Local Search,25,City_14
+50,2-opt Local Search,26,City_33
+50,2-opt Local Search,27,City_9
+50,2-opt Local Search,28,City_24
+50,2-opt Local Search,29,City_12
+50,2-opt Local Search,30,City_43
+50,2-opt Local Search,31,City_31
+50,2-opt Local Search,32,City_10
+50,2-opt Local Search,33,City_49
+50,2-opt Local Search,34,City_20
+50,2-opt Local Search,35,City_48
+50,2-opt Local Search,36,City_47
+50,2-opt Local Search,37,City_2
+50,2-opt Local Search,38,City_44
+50,2-opt Local Search,39,City_38
+50,2-opt Local Search,40,City_5
+50,2-opt Local Search,41,City_13
+50,2-opt Local Search,42,City_23
+50,2-opt Local Search,43,City_46
+50,2-opt Local Search,44,City_34
+50,2-opt Local Search,45,City_37
+50,2-opt Local Search,46,City_4
+50,2-opt Local Search,47,City_22
+50,2-opt Local Search,48,City_6
+50,2-opt Local Search,49,City_17
+50,2-opt Local Search,50,City_35
+50,2-opt Local Search,51,City_1
+50,Genetic Algorithm,1,City_1
+50,Genetic Algorithm,2,City_28
+50,Genetic Algorithm,3,City_27
+50,Genetic Algorithm,4,City_18
+50,Genetic Algorithm,5,City_26
+50,Genetic Algorithm,6,City_41
+50,Genetic Algorithm,7,City_45
+50,Genetic Algorithm,8,City_32
+50,Genetic Algorithm,9,City_7
+50,Genetic Algorithm,10,City_36
+50,Genetic Algorithm,11,City_39
+50,Genetic Algorithm,12,City_15
+50,Genetic Algorithm,13,City_11
+50,Genetic Algorithm,14,City_16
+50,Genetic Algorithm,15,City_25
+50,Genetic Algorithm,16,City_40
+50,Genetic Algorithm,17,City_42
+50,Genetic Algorithm,18,City_19
+50,Genetic Algorithm,19,City_8
+50,Genetic Algorithm,20,City_3
+50,Genetic Algorithm,21,City_50
+50,Genetic Algorithm,22,City_29
+50,Genetic Algorithm,23,City_30
+50,Genetic Algorithm,24,City_21
+50,Genetic Algorithm,25,City_14
+50,Genetic Algorithm,26,City_33
+50,Genetic Algorithm,27,City_9
+50,Genetic Algorithm,28,City_24
+50,Genetic Algorithm,29,City_12
+50,Genetic Algorithm,30,City_43
+50,Genetic Algorithm,31,City_31
+50,Genetic Algorithm,32,City_10
+50,Genetic Algorithm,33,City_49
+50,Genetic Algorithm,34,City_20
+50,Genetic Algorithm,35,City_48
+50,Genetic Algorithm,36,City_47
+50,Genetic Algorithm,37,City_2
+50,Genetic Algorithm,38,City_44
+50,Genetic Algorithm,39,City_38
+50,Genetic Algorithm,40,City_5
+50,Genetic Algorithm,41,City_13
+50,Genetic Algorithm,42,City_23
+50,Genetic Algorithm,43,City_46
+50,Genetic Algorithm,44,City_34
+50,Genetic Algorithm,45,City_4
+50,Genetic Algorithm,46,City_37
+50,Genetic Algorithm,47,City_22
+50,Genetic Algorithm,48,City_6
+50,Genetic Algorithm,49,City_17
+50,Genetic Algorithm,50,City_35
+50,Genetic Algorithm,51,City_1
